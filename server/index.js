@@ -3,11 +3,12 @@ import pg from 'pg';
 import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import path from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const app = express();
 const { Pool } = pg;
-const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: true } : undefined }) : null;
+const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined }) : null;
 const scrypt = promisify(crypto.scrypt);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const secret = process.env.SESSION_SECRET;
@@ -112,4 +113,13 @@ app.get('/api/v1/admin/memberships',auth,admin,async(_req,res,next)=>{try{const{
 app.post('/api/v1/admin/memberships/:id/review',auth,admin,async(req,res,next)=>{try{const status=req.body.status;if(!['verified','rejected'].includes(status))return res.status(400).json({error:'Review status must be verified or rejected.'});const{rowCount}=await pool.query("UPDATE memberships SET status=$2,reviewed_at=now() WHERE id=$1 AND status='paid_pending_review'",[req.params.id,status]);if(!rowCount)return res.status(409).json({error:'Only paid memberships awaiting review can be reviewed.'});res.json({status});}catch(e){next(e);}});
 app.use(express.static(root)); app.get('*',(req,res)=>res.sendFile(path.join(root,'index.html')));
 app.use((err,_req,res,_next)=>{console.error('API request failed:',err.message);res.status(500).json({error:'Request could not be completed. Please try again.'});});
-const port=Number(process.env.PORT||4173); app.listen(port,'0.0.0.0',()=>console.log(`NCR BILLIONAIRE API listening on ${port}`));
+const port=Number(process.env.PORT||4173);
+if (pool) {
+  try {
+    await pool.query(await readFile(new URL('./schema.sql', import.meta.url), 'utf8'));
+  } catch (error) {
+    console.error('Database schema initialization failed:', error.message);
+    process.exit(1);
+  }
+}
+app.listen(port,'0.0.0.0',()=>console.log(`NCR BILLIONAIRE API listening on ${port}`));
