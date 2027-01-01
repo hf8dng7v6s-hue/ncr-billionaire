@@ -1,27 +1,24 @@
 # NCR BILLIONAIRE
 
-A black-and-gold, mobile-friendly membership concept for the NCR region.
+A black and gold membership platform for the NCR region.
 
-## Membership tiers
-- **Gold:** ₹25,000
-- **Platinum:** ₹1,00,000
+## Features
+- Gold membership: ₹25,000; Platinum membership: ₹1,00,000.
+- Registration, login, editable member profiles, and a consent-based public directory.
+- Razorpay orders are created server-side. Payment is not marked complete until the signature or webhook is verified.
+- Admin review controls membership verification. A payment or registration alone never means a member is verified.
+- PostgreSQL-backed API and schema, designed to serve a future iOS client through versioned JSON endpoints.
 
-## Features in this prototype
-- Responsive luxury landing page
-- Gold and Platinum membership selection
-- Membership enquiry form with demo confirmation
-- Public directory preview section
-
-## Run locally
-```bash
+## Run
+```sh
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-## Build
-```bash
-npm run build
-```
+The web interface can be previewed without a database. API and payment operations require PostgreSQL and server-side Razorpay credentials. Never put `RAZORPAY_KEY_SECRET`, `DATABASE_URL`, or `SESSION_SECRET` in frontend variables.
 
-## Important
-This is a front-end prototype. The enquiry form does not take payments, verify members, or store submissions. Before accepting real memberships, connect a secure backend, payment provider, privacy/consent flow, and verified membership administration. Do not describe members as verified or wealthy based only on purchasing a tier.
+## Production setup
+Apply `server/schema.sql` to PostgreSQL and configure all variables in `.env.example`. Promote an administrator through a trusted database operator using `UPDATE users SET role='admin' WHERE email='...';` after registration. Public registration cannot assign administrator privileges. Configure the Razorpay webhook URL as `/api/v1/payments/webhook` and set the matching webhook secret. Use HTTPS, a managed PostgreSQL service, backups, and a transactional email provider before public launch.
+
+Verification is a manual admin decision. Public directory profiles are opt-in, and only approved members who have opted in are listed.
