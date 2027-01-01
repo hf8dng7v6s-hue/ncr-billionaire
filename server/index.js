@@ -34,6 +34,11 @@ app.use((req, res, next) => {
   if (process.env.APP_ORIGIN && req.get('origin') && req.get('origin') !== process.env.APP_ORIGIN) return res.status(403).json({ error: 'Origin not allowed' });
   next();
 });
+app.get('/api/health', async (_req, res) => {
+  if (!pool) return res.status(503).json({ status: 'unavailable', reason: 'database_not_configured' });
+  try { await pool.query('SELECT 1'); res.json({ status: 'ok' }); }
+  catch { res.status(503).json({ status: 'unavailable', reason: 'database_unavailable' }); }
+});
 app.use('/api', (req, res, next) => {
   if (!pool) return res.status(503).json({ error: 'Membership services are not configured. Add DATABASE_URL to enable accounts.' });
   if (!secret || secret.length < 32) return res.status(503).json({ error: 'Session service is not configured.' });

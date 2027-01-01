@@ -25,3 +25,6 @@ Verification is a manual admin decision. Public directory profiles are opt-in, a
 
 ## iOS app
 The native SwiftUI app and IPA export instructions are in [`ios/README.md`](ios/README.md). Configure a real HTTPS API origin and Apple Developer Team ID, accept the Xcode license on the build Mac, then run `./ios/build-ipa.sh`.
+
+## API deployment
+The production container and host checklist are in [`deployment/README.md`](deployment/README.md). Deploying requires a hosting account, managed PostgreSQL, and server-side Razorpay credentials.
