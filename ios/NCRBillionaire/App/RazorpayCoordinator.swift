@@ -20,14 +20,14 @@ private enum CheckoutError: LocalizedError {
 }
 
 @MainActor
-final class RazorpayCoordinator: NSObject, ObservableObject, RazorpayPaymentCompletionProtocolWithData {
-    private var checkout: RazorpayCheckout!
+final class RazorpayCoordinator: ObservableObject, PaymentCompletionWithDataDelegate {
+    private var checkout: RazorpaySwift!
     private var onResult: ((Result<VerifiedPayment, Error>) -> Void)?
 
     func start(order: OrderDetails, tier: String, member: Member,
                completion: @escaping (Result<VerifiedPayment, Error>) -> Void) {
         onResult = completion
-        checkout = RazorpayCheckout.initWithKey(order.keyId, andDelegate: self)
+        checkout = RazorpaySwift.initWithKey(key: order.keyId, andDelegateWithData: self)
         let options: [String: Any] = [
             "key": order.keyId,
             "amount": order.amount,
@@ -38,7 +38,8 @@ final class RazorpayCoordinator: NSObject, ObservableObject, RazorpayPaymentComp
             "prefill": ["name": member.name, "email": member.email],
             "theme": ["color": "#D0AE69"]
         ]
-        checkout.open(options)
+        do { try checkout.open(withPayload: options) }
+        catch { onResult?(.failure(error)); onResult = nil }
     }
 
     nonisolated func onPaymentSuccess(_ paymentId: String, andData response: [AnyHashable: Any]?) {

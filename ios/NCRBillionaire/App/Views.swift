@@ -111,8 +111,11 @@ struct MembershipHomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 25) {
                     brand.padding(.top, 14)
-                    Text("BEYOND\n\(Text("ORDINARY.").italic().foregroundStyle(Luxury.gold))")
-                        .font(.system(size: 48, weight: .regular, design: .serif)).lineSpacing(-4)
+                    VStack(alignment: .leading, spacing: -7) {
+                        Text("BEYOND")
+                        Text("ORDINARY.").italic().foregroundStyle(Luxury.gold)
+                    }
+                    .font(.system(size: 48, weight: .regular, design: .serif))
                     Text("A private circle shaped by ambition, presence and a taste for the exceptional.")
                         .font(.subheadline).foregroundStyle(Luxury.muted)
                     if let membership = model.membership { membershipStatus(membership) }
@@ -135,7 +138,7 @@ struct MembershipHomeView: View {
     private func membershipStatus(_ value: Membership) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             eyebrow("MEMBERSHIP STATUS")
-            HStack { Text(value.tier).font(.title3).fontDesign(.serif); Spacer(); Text(value.status == "verified" ? "VERIFIED" : "IN REVIEW").font(.caption2).tracking(1.2).foregroundStyle(Luxury.gold) }
+            HStack { Text(value.tier).font(.system(size: 20, weight: .regular, design: .serif)); Spacer(); Text(value.status == "verified" ? "VERIFIED" : "IN REVIEW").font(.caption2).tracking(1.2).foregroundStyle(Luxury.gold) }
             Text(value.status == "verified" ? "Reviewed by the membership team" : "Membership review is pending")
                 .font(.caption).foregroundStyle(Luxury.muted)
         }.luxuryCard()
@@ -161,8 +164,11 @@ struct DirectoryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     eyebrow("THE MEMBER DIRECTORY")
-                    Text("RECOGNISE\n\(Text("YOUR PEOPLE.").italic().foregroundStyle(Luxury.gold))")
-                        .font(.system(size: 40, weight: .regular, design: .serif))
+                    VStack(alignment: .leading, spacing: -5) {
+                        Text("RECOGNISE")
+                        Text("YOUR PEOPLE.").italic().foregroundStyle(Luxury.gold)
+                    }
+                    .font(.system(size: 40, weight: .regular, design: .serif))
                     Text("Only verified members who opt in to public visibility are listed.")
                         .font(.subheadline).foregroundStyle(Luxury.muted)
                     if model.directory.isEmpty {
@@ -170,7 +176,7 @@ struct DirectoryView: View {
                     } else {
                         ForEach(model.directory) { person in
                             VStack(alignment: .leading, spacing: 7) {
-                                HStack { Text(person.name).font(.title3).fontDesign(.serif); Spacer(); Image(systemName: "checkmark.seal.fill").foregroundStyle(Luxury.gold) }
+                                HStack { Text(person.name).font(.system(size: 19, weight: .regular, design: .serif)); Spacer(); Image(systemName: "checkmark.seal.fill").foregroundStyle(Luxury.gold) }
                                 Text(person.city.uppercased() + " · VERIFIED MEMBER").font(.caption2).tracking(1).foregroundStyle(Luxury.gold)
                                 if !person.bio.isEmpty { Text(person.bio).font(.caption).foregroundStyle(Luxury.muted) }
                             }.luxuryCard()
