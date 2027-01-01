@@ -22,3 +22,6 @@ The web interface can be previewed without a database. API and payment operation
 Apply `server/schema.sql` to PostgreSQL and configure all variables in `.env.example`. Promote an administrator through a trusted database operator using `UPDATE users SET role='admin' WHERE email='...';` after registration. Public registration cannot assign administrator privileges. Configure the Razorpay webhook URL as `/api/v1/payments/webhook` and set the matching webhook secret. Use HTTPS, a managed PostgreSQL service, backups, and a transactional email provider before public launch.
 
 Verification is a manual admin decision. Public directory profiles are opt-in, and only approved members who have opted in are listed.
+
+## iOS app
+The native SwiftUI app and IPA export instructions are in [`ios/README.md`](ios/README.md). Configure a real HTTPS API origin and Apple Developer Team ID, accept the Xcode license on the build Mac, then run `./ios/build-ipa.sh`.

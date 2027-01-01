@@ -1,0 +1,75 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* NCRBillionaireApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* NCRBillionaireApp.swift */; };
+		A10000000000000000000002 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* APIClient.swift */; };
+		A10000000000000000000003 /* RazorpayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* RazorpayCoordinator.swift */; };
+		A10000000000000000000004 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* Views.swift */; };
+		A10000000000000000000005 /* RazorpayCheckout in Frameworks */ = {isa = PBXBuildFile; productRef = F10000000000000000000001 /* RazorpayCheckout */; };
+		A10000000000000000000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* NCRBillionaireApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NCRBillionaireApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* RazorpayCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RazorpayCoordinator.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000006 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		B10000000000000000000007 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		B10000000000000000000008 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		B10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C10000000000000000000001 /* NCRBillionaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NCRBillionaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000005 /* RazorpayCheckout in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E10000000000000000000001 = {isa = PBXGroup; children = (E10000000000000000000002 /* App */, E10000000000000000000003 /* Config */, E10000000000000000000004 /* Products */,); sourceTree = "<group>"; };
+		E10000000000000000000002 /* App */ = {isa = PBXGroup; path = NCRBillionaire; sourceTree = "<group>"; children = (B10000000000000000000001 /* NCRBillionaireApp.swift */, B10000000000000000000002 /* APIClient.swift */, B10000000000000000000003 /* RazorpayCoordinator.swift */, B10000000000000000000004 /* Views.swift */, B10000000000000000000005 /* Info.plist */, B10000000000000000000009 /* Assets.xcassets */,); };
+		E10000000000000000000003 /* Config */ = {isa = PBXGroup; path = Config; sourceTree = "<group>"; children = (B10000000000000000000006 /* Base.xcconfig */, B10000000000000000000007 /* Debug.xcconfig */, B10000000000000000000008 /* Release.xcconfig */,); };
+		E10000000000000000000004 /* Products */ = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (C10000000000000000000001 /* NCRBillionaire.app */,); };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F10000000000000000000002 /* NCRBillionaire */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "NCRBillionaire" */; buildPhases = (D10000000000000000000002 /* Sources */, D10000000000000000000001 /* Frameworks */, D10000000000000000000003 /* Resources */,); buildRules = (); dependencies = (); name = NCRBillionaire; packageProductDependencies = (F10000000000000000000001 /* RazorpayCheckout */,); productName = NCRBillionaire; productReference = C10000000000000000000001 /* NCRBillionaire.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000000000000000000003 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {F10000000000000000000002 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = G10000000000000000000001 /* Build configuration list for PBXProject "NCRBillionaire" */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = E10000000000000000000001; packageReferences = (H10000000000000000000001 /* XCRemoteSwiftPackageReference "razorpay-pod" */,); productRefGroup = E10000000000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (F10000000000000000000002 /* NCRBillionaire */,); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D10000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000006 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D10000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* NCRBillionaireApp.swift in Sources */, A10000000000000000000002 /* APIClient.swift in Sources */, A10000000000000000000003 /* RazorpayCoordinator.swift in Sources */, A10000000000000000000004 /* Views.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		G10000000000000000000001 /* Build configuration list for PBXProject "NCRBillionaire" */ = {isa = XCConfigurationList; buildConfigurations = (G10000000000000000000003 /* Debug */, G10000000000000000000004 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		G10000000000000000000002 /* Build configuration list for PBXNativeTarget "NCRBillionaire" */ = {isa = XCConfigurationList; buildConfigurations = (G10000000000000000000005 /* Debug */, G10000000000000000000006 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		G10000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Debug; };
+		G10000000000000000000004 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Release; };
+		G10000000000000000000005 /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = B10000000000000000000007 /* Debug.xcconfig */; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = YES; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+		G10000000000000000000006 /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = B10000000000000000000008 /* Release.xcconfig */; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = YES; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		H10000000000000000000001 /* XCRemoteSwiftPackageReference "razorpay-pod" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/razorpay/razorpay-pod"; requirement = {kind = exactVersion; version = 1.4.1; }; };
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F10000000000000000000001 /* RazorpayCheckout */ = {isa = XCSwiftPackageProductDependency; package = H10000000000000000000001 /* XCRemoteSwiftPackageReference "razorpay-pod" */; productName = RazorpayCheckout; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F10000000000000000000003 /* Project object */;
+}
