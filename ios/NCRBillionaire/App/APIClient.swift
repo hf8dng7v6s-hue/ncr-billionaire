@@ -143,7 +143,14 @@ private struct RegisterBody: Encodable { let name, email, password, city: String
 private struct LoginBody: Encodable { let email, password: String }
 private struct ProfileBody: Encodable { let city, bio: String; let directoryOptIn: Bool }
 private struct TierBody: Encodable { let tier: String }
-private struct PaymentBody: Encodable { let razorpayOrderId, razorpayPaymentId, razorpaySignature: String }
+private struct PaymentBody: Encodable {
+    let razorpayOrderId, razorpayPaymentId, razorpaySignature: String
+    enum CodingKeys: String, CodingKey {
+        case razorpayOrderId = "razorpay_order_id"
+        case razorpayPaymentId = "razorpay_payment_id"
+        case razorpaySignature = "razorpay_signature"
+    }
+}
 private struct ReviewBody: Encodable { let status: String }
 
 @MainActor

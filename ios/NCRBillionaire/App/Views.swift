@@ -9,6 +9,14 @@ private enum Luxury {
     static let muted = Color(red: 0.65, green: 0.62, blue: 0.56)
 }
 
+private struct MembershipPlan: Identifiable {
+    let tier: String
+    let price: String
+    let description: String
+    let benefits: [String]
+    var id: String { tier }
+}
+
 struct RootView: View {
     @EnvironmentObject private var model: MembershipModel
     @State private var showingNotice = false
@@ -93,9 +101,9 @@ struct AuthenticationView: View {
 struct MembershipHomeView: View {
     @EnvironmentObject private var model: MembershipModel
     @EnvironmentObject private var checkout: RazorpayCoordinator
-    private let plans: [(String, String, String, [String])] = [
-        ("GOLD", "₹25,000", "Your entry into a more exclusive circle.", ["A distinguished member profile", "Access to the private directory", "Digital membership credential"]),
-        ("PLATINUM", "₹1,00,000", "A considered membership for a wider horizon.", ["Every Gold membership benefit", "Platinum profile distinction", "Priority community access"])
+    private let plans: [MembershipPlan] = [
+        MembershipPlan(tier: "GOLD", price: "₹25,000", description: "Your entry into a more exclusive circle.", benefits: ["A distinguished member profile", "Access to the private directory", "Digital membership credential"]),
+        MembershipPlan(tier: "PLATINUM", price: "₹1,00,000", description: "A considered membership for a wider horizon.", benefits: ["Every Gold membership benefit", "Platinum profile distinction", "Priority community access"])
     ]
 
     var body: some View {
@@ -110,7 +118,7 @@ struct MembershipHomeView: View {
                     if let membership = model.membership { membershipStatus(membership) }
                     VStack(alignment: .leading, spacing: 12) {
                         eyebrow("CHOOSE YOUR MEMBERSHIP")
-                        ForEach(plans, id: \.0) { plan in
+                        ForEach(plans) { plan in
                             planCard(plan)
                         }
                     }
@@ -133,14 +141,14 @@ struct MembershipHomeView: View {
         }.luxuryCard()
     }
 
-    private func planCard(_ plan: (String, String, String, [String])) -> some View {
+    private func planCard(_ plan: MembershipPlan) -> some View {
         VStack(alignment: .leading, spacing: 15) {
-            HStack { Text(plan.0).font(.system(size: 22, design: .serif)); Spacer(); Text(plan.1).font(.title3).foregroundStyle(Luxury.gold) }
-            Text(plan.2).font(.caption).foregroundStyle(Luxury.muted)
-            ForEach(plan.3, id: \.self) { item in Label(item, systemImage: "plus").font(.caption).foregroundStyle(Luxury.cream) }
+            HStack { Text(plan.tier).font(.system(size: 22, design: .serif)); Spacer(); Text(plan.price).font(.title3).foregroundStyle(Luxury.gold) }
+            Text(plan.description).font(.caption).foregroundStyle(Luxury.muted)
+            ForEach(plan.benefits, id: \.self) { item in Label(item, systemImage: "plus").font(.caption).foregroundStyle(Luxury.cream) }
             Button {
-                Task { await model.beginCheckout(tier: plan.0, checkout: checkout) }
-            } label: { HStack { Spacer(); Text("SELECT \(plan.0)"); Spacer(); Image(systemName: "arrow.up.right") } }
+                Task { await model.beginCheckout(tier: plan.tier, checkout: checkout) }
+            } label: { HStack { Spacer(); Text("SELECT \(plan.tier)"); Spacer(); Image(systemName: "arrow.up.right") } }
                 .buttonStyle(GoldButtonStyle()).disabled(model.isBusy)
         }.luxuryCard()
     }
