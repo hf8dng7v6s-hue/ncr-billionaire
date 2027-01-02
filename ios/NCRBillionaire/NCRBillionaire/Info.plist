@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>NCR BILLIONAIRE</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>NCRAPIBaseURL</key>
+    <string>$(NCR_API_BASE_URL)</string>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>tez</string>
+        <string>phonepe</string>
+        <string>paytmmp</string>
+        <string>credpay</string>
+        <string>mobikwik</string>
+        <string>in.fampay.app</string>
+        <string>bhim</string>
+        <string>amazonpay</string>
+        <string>navi</string>
+        <string>kiwi</string>
+        <string>payzapp</string>
+        <string>jupiter</string>
+        <string>omnicard</string>
+        <string>icici</string>
+        <string>popclubapp</string>
+        <string>sbiyono</string>
+        <string>myjio</string>
+        <string>slice-upi</string>
+        <string>bobupi</string>
+        <string>shriramone</string>
+        <string>indusmobile</string>
+        <string>kotakbank</string>
+        <string>snapmint</string>
+        <string>freecharge</string>
+        <string>navipay</string>
+        <string>whatsapp-consumer</string>
+        <string>postpe</string>
+        <string>super</string>
+        <string>lxme</string>
+        <string>scapia</string>
+        <string>curieapp</string>
+    </array>
+</dict>
+</plist>

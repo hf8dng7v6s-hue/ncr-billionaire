@@ -1,0 +1,9 @@
+IPHONEOS_DEPLOYMENT_TARGET = 16.0
+SWIFT_VERSION = 5.0
+PRODUCT_BUNDLE_IDENTIFIER = com.ncrbillionaire.membership
+PRODUCT_NAME = NCRBillionaire
+TARGETED_DEVICE_FAMILY = 1
+GENERATE_INFOPLIST_FILE = NO
+INFOPLIST_FILE = NCRBillionaire/Info.plist
+CODE_SIGN_STYLE = Automatic
+NCR_API_BASE_URL = https://replace-this-with-your-api-host.invalid
